@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>fill this form to login and create tweet</h1>
+<p>fill the form and connect and read all our tweet users tweets <i class="bi bi-emoji-smile"></i></p>
+
+<form method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button class='btn btn-primary' type ='submit'>LogIn</button>
+</form>
+<p>Don't have an account <a href="{% url 'register_here' %}">Register Here</a></p>
+{% endblock %}

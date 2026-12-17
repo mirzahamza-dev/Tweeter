@@ -1,0 +1,26 @@
+{% extends "layout.html"%}
+
+{% block title %}
+create form
+{% endblock %}
+
+{% block content %}
+
+<h1 class='mt-5 text-center'>Fill this form to connect with other people || and share your thought with others</h1>
+
+<h2>{% if form.instance.pk %}
+    Edit Tweet
+    {% else %}
+    Create Tweet
+    {% endif %}
+    <form method="post" class='form' enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button class='btn btn-primary mx-2' type='submit'> Submit</button>
+        <a href="{% url 'tweet_list' %}">Back to Tweet List</a>
+
+    </form>
+</h2>
+
+
+{% endblock %}

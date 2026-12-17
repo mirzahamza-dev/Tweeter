@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block titiel %}
+delete tweet
+{% endblock %}
+
+{% block content %}
+<h2 class='d-flex mt-3 justify-content-center'>Are your sure to delete this tweet!</h2>
+<form method="post">
+    {% csrf_token %}
+    <div class='d-flex justify-content-center btn-lg fs-3 py-3 px-5 mb-5 mt-5'>
+        <button class='btn btn-danger mx-2'>Delete</button>
+        <a class='btn btn-primary' href="{% url 'tweet_list'%}">Go back</a>
+
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}
+
+Register Here
+
+{% endblock %}
+
+{% block content %}
+
+<h1>Register here and create tweet</h1>
+<p>fill the form and connect and read all our tweet users tweets!</p>
+
+<form method="post">
+
+    {% csrf_token %}
+    {{form.as_p}}
+    <button class='btn btn-primary mb-5' type='submit'>Register Here</button>
+
+</form>
+{% endblock %}
